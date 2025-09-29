@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pick‑A‑Pet Farm — Turkey Poult</title>
+  <meta name="theme-color" content="#7CC6FE" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <h1 class="logo">Pick‑A‑Pet <span>Turkey Poult</span></h1>
+      <button id="installBtn" class="btn ghost" hidden>Install</button>
+    </header>
+
+    <main class="game">
+      <section class="hud">
+        <div class="hud-row">
+          <div class="meter" aria-label="Hunger">
+            <div class="meter-label">Hunger</div>
+            <div class="bar"><div id="hungerBar" class="fill"></div></div>
+          </div>
+          <div class="meter" aria-label="Hygiene">
+            <div class="meter-label">Hygiene</div>
+            <div class="bar"><div id="hygieneBar" class="fill"></div></div>
+          </div>
+        </div>
+        <div class="hud-row">
+          <div class="meter" aria-label="Happiness">
+            <div class="meter-label">Happiness</div>
+            <div class="bar big"><div id="happinessBar" class="fill"></div></div>
+          </div>
+          <div class="tokens" title="Treat Tokens">
+            <span class="token-icon">⭐</span><span id="tokenCount">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" aria-live="polite">
+        <div class="ground"></div>
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <div class="poult" id="poult" role="img" aria-label="Turkey poult">
+          <object id="poultSvg" data="./assets/poult.svg" type="image/svg+xml" class="poult-svg" aria-hidden="true"></object>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="feedBtn" class="btn primary">Feed</button>
+        <button id="careBtn" class="btn secondary">Care</button>
+      </section>
+
+      <section class="rewards" id="rewards">
+        <div class="reward-card">
+          <div class="reward-title">Next Reward</div>
+          <div class="reward-progress"><span id="starsToReward">Fill Happiness to earn 1 ⭐</span></div>
+          <div class="reward-note">Collect ⭐ to unlock cute accessories soon!</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>© <span id="year"></span> Pick‑A‑Pet Farm. Made with 💛 for kids.</p>
+    </footer>
+  </div>
+
+  <script src="./js/main.js" type="module"></script>
+</body>
+</html>

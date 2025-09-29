@@ -1,0 +1,62 @@
+:root{
+  --bg:#EFF7FF; --ink:#25324B; --muted:#5E6B85; --primary:#7CC6FE; --secondary:#FFD166; --success:#2EC4B6; --accent:#F67599;
+  --card:#FFFFFF; --shadow:0 10px 25px rgba(37,50,75,0.15);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Quicksand, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;color:var(--ink);background:linear-gradient(180deg,#dbefff 0%,#f7fbff 50%,#ffffff 100%)}
+.app{min-height:100%;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(90deg,var(--primary),#98d6ff);color:#fff;box-shadow:var(--shadow)}
+.logo{font-family:Nunito, Quicksand, sans-serif;margin:0;font-weight:800;letter-spacing:0.2px}
+.logo span{opacity:.95}
+
+.game{padding:16px;max-width:900px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px}
+.hud{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.hud-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.meter{flex:1;min-width:200px}
+.meter-label{font-weight:700;color:var(--muted);margin-bottom:4px}
+.bar{height:10px;background:#e9f2ff;border-radius:999px;overflow:hidden}
+.bar.big{height:14px}
+.fill{height:100%;width:40%;background:linear-gradient(90deg,var(--secondary),#ffe48d);border-radius:999px;transition:width .35s ease}
+.tokens{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:var(--shadow)}
+.token-icon{font-size:18px}
+
+.scene{position:relative;height:min(56vh,540px);background:linear-gradient(180deg,#cdeaff 0%,#e9f6ff 60%, #ffffff 100%);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.ground{position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,#b8e6a1,#9ed184)}
+.poult{position:relative;z-index:2;transform:translateY(-6%)}
+.poult-svg{width:min(60vw,360px);height:auto;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.15))}
+
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:none;border-radius:16px;padding:14px 18px;font-weight:700;letter-spacing:.3px;cursor:pointer;box-shadow:var(--shadow);transition:transform .1s ease, filter .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(90deg,var(--secondary),#ffd983);color:#5b3e00}
+.btn.secondary{background:linear-gradient(90deg,#fce0ea,#ffd7e5);color:#7a2540}
+.btn.ghost{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5)}
+
+.rewards{display:flex;justify-content:center}
+.reward-card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);width:100%;max-width:560px;text-align:center}
+.reward-title{font-weight:800;margin-bottom:6px}
+.reward-note{color:var(--muted);font-size:.95rem}
+
+.foot{padding:18px;text-align:center;color:var(--muted)}
+
+/* Animations */
+/* Poult animation classes will be toggled from JS, affecting SVG inner elements */
+.pecking svg [data-part="head"]{animation:peck .35s ease-in-out 1}
+@keyframes peck{0%{transform:rotate(0deg) translateY(0)}40%{transform:rotate(16deg) translateY(3px)}100%{transform:rotate(0) translateY(0)}}
+
+.hopping svg [data-part="body"]{animation:hop .5s cubic-bezier(.2,.7,.2,1) 1}
+.hopping{animation:floaty .6s ease 1}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes floaty{0%{transform:translateY(-6%)}40%{transform:translateY(-9%)}100%{transform:translateY(-6%)}}
+
+/* Confetti */
+.confetti{position:absolute;inset:0;pointer-events:none;background:none}
+.confetti.active{background-image:url('../assets/confetti.svg');background-repeat:repeat;background-size:180px 180px;animation:confettiRain .8s steps(10) 1}
+@keyframes confettiRain{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Responsive touch targets */
+@media (max-width:480px){
+  .meter{min-width:160px}
+  .btn{width:calc(50% - 6px)}
+}

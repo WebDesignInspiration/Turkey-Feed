@@ -1,0 +1,17 @@
+{
+  "name": "Pick‑A‑Pet Farm — Turkey Poult",
+  "short_name": "Poult Farm",
+  "start_url": ".",
+  "display": "standalone",
+  "scope": "/",
+  "background_color": "#EFF7FF",
+  "theme_color": "#7CC6FE",
+  "icons": [
+    {
+      "src": "assets/confetti.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
